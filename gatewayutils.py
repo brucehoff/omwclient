@@ -29,6 +29,8 @@ NUM_FILES = 10
 # free memory margin, in bytes
 MIN_FREE_MEMORY = 100000
 
+HOST_NAME = "omwatcher-hrd.appspot.com"
+
 def genLogfileName(prefix, i, suffix):
 	return "WEB/python/"+prefix+"_"+str(i)+suffix
 
@@ -71,7 +73,7 @@ def web_params(action, values, logFileName):
 	params = urllib.urlencode(values)
 	logToFile(logFileName, "Sending "+action+": "+str(params))
 	headers = {"Content-type": "application/x-www-form-urlencoded", "Accept": "text/plain"}
-	conn = httplib.HTTPConnection("omwatcher.appspot.com")
+	conn = httplib.HTTPConnection(HOST_NAME)
 	if ("GET"==action):
 		conn.request(action, "/omwatcher?"+params)
 	else:
@@ -87,7 +89,7 @@ def web_params(action, values, logFileName):
 def web_string(action, suffix, logFileName):
 	logToFile(logFileName, "web_string: "+suffix)
 	headers = {"Content-type": "application/x-www-form-urlencoded", "Accept": "text/plain"}
-	conn = httplib.HTTPConnection("omwatcher.appspot.com")
+	conn = httplib.HTTPConnection(HOST_NAME)
 	if ("GET"==action):
 		conn.request(action, "/"+suffix)
 	else:
